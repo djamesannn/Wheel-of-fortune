@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Колесо Судьбы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="stars" aria-hidden="true"></div>
+
+    <button class="menu-button" id="menuButton" type="button" aria-label="Открыть меню Судьбы">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <main class="app-shell">
+      <section class="start-screen" id="startScreen" aria-labelledby="heroTitle">
+        <p class="eyebrow">Интерактивный генератор персонажа</p>
+        <h1 id="heroTitle">Колесо Судьбы</h1>
+        <p class="hero-copy">
+          16 этапов, разные веса секторов, ветвления и фильтры реализма — чтобы судьба была драматичной,
+          но логичной.
+        </p>
+        <button class="start-button" id="startButton" type="button">Старт</button>
+      </section>
+
+      <section class="game-screen hidden" id="gameScreen" aria-live="polite">
+        <div class="stage-panel">
+          <span class="stage-kicker" id="stageKicker">Этап 1 / 16</span>
+          <h2 id="stageTitle">What are you?</h2>
+          <p id="stageHint">Нажмите «Крутить», чтобы запустить колесо.</p>
+        </div>
+
+        <div class="wheel-wrap">
+          <div class="pointer" aria-hidden="true"></div>
+          <canvas id="wheelCanvas" width="720" height="720" aria-label="Колесо Судьбы"></canvas>
+        </div>
+
+        <button class="spin-button" id="spinButton" type="button">Крутить колесо</button>
+
+        <article class="result-card" id="resultCard">
+          <span>Результат</span>
+          <strong id="resultText">—</strong>
+          <p id="ruleText">Фильтры реализма будут появляться здесь.</p>
+        </article>
+
+        <section class="summary" id="summary" aria-labelledby="summaryTitle">
+          <h3 id="summaryTitle">Летопись выпадений</h3>
+          <ol id="summaryList"></ol>
+        </section>
+      </section>
+    </main>
+
+    <aside class="fate-drawer" id="fateDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+      <div class="drawer-panel" role="dialog" aria-modal="true">
+        <div class="drawer-head">
+          <div>
+            <span class="eyebrow">До первого вращения</span>
+            <h2 id="drawerTitle">Меню «Судьба»</h2>
+          </div>
+          <button class="close-button" id="closeDrawer" type="button" aria-label="Закрыть меню">×</button>
+        </div>
+        <p class="drawer-copy">
+          Задайте предопределённый результат для любого этапа. После запуска первого колеса меню будет
+          заблокировано, чтобы не ломать цепочку правил.
+        </p>
+        <div class="fate-controls" id="fateControls"></div>
+      </div>
+    </aside>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
